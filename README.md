@@ -1,68 +1,32 @@
-# Industrial Data Intelligence Laboratory (IDIL) Website
+# 东北大学工业数据智能实验室网站（IDIL）
 
-A responsive, multi-page static website designed for GitHub Pages. Built with plain HTML, CSS, and JavaScript: no build step, package manager, or framework required.
+本项目为纯静态网站，可直接部署到 GitHub Pages，无需安装构建工具。
 
-## 1. Preview locally
+## 本地预览
 
-Open `index.html` in a browser. For a more realistic local preview, run a simple static server from this folder:
+使用 VS Code 的 Live Server 打开 `index.html`，或在项目目录运行：
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+然后访问 `http://localhost:8000`。
 
-## 2. Publish with GitHub Pages
+## 部署到 GitHub Pages
 
-1. Create a GitHub repository, for example `idil-lab-website`.
-2. Upload all files and folders in this project to the repository root.
-3. In GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then save.
-6. GitHub will provide a Pages URL after deployment.
+1. 将本目录中的全部文件上传到 GitHub 仓库根目录，确保 `index.html` 位于根目录。
+2. 进入仓库 Settings → Pages。
+3. Source 选择 Deploy from a branch，Branch 选择 `main`，目录选择 `/(root)`，保存。
+4. 等待 GitHub Pages 完成部署。
 
-For a user/organization site, the repository can instead be named `YOUR-USERNAME.github.io`.
+## 正式发布前请检查
 
-## 3. Connect your own domain
+- 将 `CNAME` 文件中的占位域名替换为真实域名；暂不绑定独立域名时删除 `CNAME` 文件。
+- 将联系页面、招生页面中的占位邮箱替换为课题组官方邮箱。
+- 核对论文正式题目、作者、期刊卷期、文章编号和 DOI。
+- 补充经本人确认的团队成员简介与照片。
+- 核实数据集许可协议、引用方式及公开范围。
 
-1. Register a domain with a registrar.
-2. In **Settings → Pages → Custom domain**, enter the exact domain you intend to use, such as `www.example.org`.
-3. Configure the DNS records at your registrar according to the current GitHub Pages documentation. For a `www` subdomain, this is typically a CNAME pointing to `YOUR-USERNAME.github.io`. For an apex/root domain, GitHub documents the required A/AAAA records.
-4. Wait for DNS propagation, then enable **Enforce HTTPS** when GitHub makes it available.
+## 网站栏目
 
-The included `CNAME` file is a placeholder. Replace its contents with your real custom domain before publishing. Do not publish the placeholder domain.
-
-Official guide: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site
-
-## 4. Required pre-launch edits
-
-Search for `TODO` and `REPLACE` in the project. At minimum:
-
-- **Domain:** replace the placeholder in `CNAME`.
-- **Email:** add the official institutional email in `contact.html` and `join.html`.
-- **Publications:** replace editorial placeholders with exact published titles, author lists, journal metadata, and DOI links. The 2024 RESS DOI currently links to `10.1016/j.ress.2024.109964`; verify the exact title and authors before launch.
-- **People:** add approved student names, photos, research interests, and cohort information.
-- **News:** replace sample editorial entries with dated, verifiable news.
-- **Projects:** confirm public wording and disclosure permissions for each project.
-- **Institutional identity:** confirm the approved English school name, university wording, logo usage, and any required institutional footer.
-
-## 5. Update content
-
-- Navigation and footer are generated in `assets/js/site.js`.
-- Global colors, typography, spacing, and responsive layouts are in `assets/css/style.css`.
-- Each page is a standalone HTML file.
-- Research topics: `research.html`.
-- Publications: `publications.html`.
-- Projects: `projects.html`.
-- GitHub repositories: `datasets.html`.
-- Team profiles: `people.html`.
-- News: `news.html`.
-
-To add a page, copy an existing HTML page, update its `<title>` and `data-page`, and add its navigation link in `assets/js/site.js`.
-
-## 6. Notes
-
-- The website is English-first and currently uses English navigation and page content. The visual structure is ready for a full Chinese translation pass.
-- Google Fonts are loaded from Google Fonts when network access is available; fallback fonts are defined.
-- No student personal information or unverified contact details have been fabricated.
-- Before public launch, confirm institutional policies on hosting, domain ownership, branding, research data, and project disclosures.
+首页、研究方向、学术论文、科研项目、数据与代码、团队成员、实验室动态、加入我们、联系我们。
